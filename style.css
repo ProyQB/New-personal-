@@ -84,6 +84,7 @@ nav {
     height: 38px;
     border-radius: 50%;
     object-fit: cover;
+    object-position: center top;
     border: 2px solid #ffffff;
 }
 
@@ -288,7 +289,7 @@ p.subtitle, .hero p {
 /* Contact Page Two-Column Layout */
 .contact-layout {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.3fr 0.7fr;
     gap: 3rem;
     align-items: center;
 }
@@ -336,35 +337,41 @@ p.subtitle, .hero p {
     color: var(--accent-peach);
 }
 
-/* Contact Right Portrait Card */
+/* Contact Right Circular Photo */
+.contact-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .contact-photo-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 1.25rem;
-    box-shadow: 0 12px 30px rgba(26, 18, 16, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
 }
 
 .contact-portrait {
-    width: 100%;
-    max-height: 400px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
     object-fit: cover;
-    object-position: center top;
-    border-radius: 12px;
-    display: block;
+    object-position: center 15%;
+    border: 5px solid #ffffff;
+    box-shadow: 0 12px 30px rgba(26, 18, 16, 0.15);
     margin-bottom: 1rem;
 }
 
 .contact-photo-caption h3 {
     color: var(--text-primary);
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     margin-bottom: 0.25rem;
 }
 
 .contact-photo-caption p {
     color: var(--text-secondary);
     font-size: 0.9rem;
+    font-weight: 500;
 }
 
 /* Footer */
