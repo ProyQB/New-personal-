@@ -1,11 +1,13 @@
 :root {
-    --bg-color: #0b1120;
-    --card-bg: #1e293b;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --accent-peach: #ff8b66;
-    --accent-peach-hover: #ff7043;
-    --border-color: #334155;
+    --bg-top: #ff8a6b;
+    --bg-mid: #ffb099;
+    --bg-fade: #fff6f3;
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --text-primary: #1a1210;
+    --text-secondary: #4a3530;
+    --accent-peach: #e85a3c;
+    --accent-peach-hover: #cf4629;
+    --border-color: rgba(26, 18, 16, 0.14);
 }
 
 * {
@@ -16,12 +18,34 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg-color);
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-fade) 100%);
+    background-attachment: fixed;
     color: var(--text-primary);
     line-height: 1.6;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    position: relative;
+}
+
+/* AP Streams Background Watermark */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("ap-logo.png");
+    background-repeat: no-repeat;
+    background-position: center 45%;
+    background-size: 520px auto;
+    mix-blend-mode: screen;
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: 0;
+}
+
+header, main, footer {
+    position: relative;
+    z-index: 1;
 }
 
 .container {
@@ -34,6 +58,8 @@ body {
 /* Header & Nav */
 header {
     border-bottom: 1px solid var(--border-color);
+    background-color: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(8px);
     padding: 1.25rem 0;
 }
 
@@ -58,7 +84,7 @@ nav {
     height: 38px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid var(--accent-peach);
+    border: 2px solid #ffffff;
 }
 
 .nav-links {
@@ -68,14 +94,18 @@ nav {
 }
 
 .nav-links a {
-    color: var(--text-secondary);
+    color: var(--text-primary);
     text-decoration: none;
     font-size: 0.95rem;
-    transition: color 0.2s ease;
+    font-weight: 600;
+    opacity: 0.8;
+    transition: all 0.2s ease;
 }
 
 .nav-links a:hover, .nav-links a.active {
-    color: var(--accent-peach);
+    opacity: 1;
+    color: #ffffff;
+    text-shadow: 0 1px 6px rgba(180, 50, 20, 0.35);
 }
 
 /* Hero Section */
@@ -88,14 +118,14 @@ nav {
 
 .badge {
     display: inline-block;
-    background: rgba(255, 139, 102, 0.1);
+    background: rgba(255, 255, 255, 0.75);
     color: var(--accent-peach);
-    padding: 0.4rem 0.8rem;
+    padding: 0.4rem 0.9rem;
     border-radius: 50px;
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 1.5rem;
-    border: 1px solid rgba(255, 139, 102, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.9);
 }
 
 h1 {
@@ -104,6 +134,7 @@ h1 {
     letter-spacing: -0.02em;
     margin-bottom: 1.2rem;
     line-height: 1.15;
+    color: var(--text-primary);
 }
 
 p.subtitle, .hero p {
@@ -111,6 +142,7 @@ p.subtitle, .hero p {
     font-size: 1.15rem;
     max-width: 600px;
     margin-bottom: 2rem;
+    font-weight: 500;
 }
 
 .cta-group {
@@ -122,7 +154,7 @@ p.subtitle, .hero p {
     display: inline-block;
     padding: 0.75rem 1.5rem;
     border-radius: 8px;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
     transition: all 0.2s ease;
     cursor: pointer;
@@ -131,7 +163,8 @@ p.subtitle, .hero p {
 
 .btn.primary {
     background-color: var(--accent-peach);
-    color: #0f0f11;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(232, 90, 60, 0.3);
 }
 
 .btn.primary:hover {
@@ -139,13 +172,13 @@ p.subtitle, .hero p {
 }
 
 .btn.secondary {
-    background-color: transparent;
+    background-color: rgba(255, 255, 255, 0.75);
     color: var(--text-primary);
     border: 1px solid var(--border-color);
 }
 
 .btn.secondary:hover {
-    border-color: var(--text-secondary);
+    background-color: #ffffff;
 }
 
 /* Page Content & Grid */
@@ -166,6 +199,7 @@ p.subtitle, .hero p {
     border: 1px solid var(--border-color);
     padding: 2rem;
     border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(26, 18, 16, 0.06);
 }
 
 .about-card h3 {
@@ -173,14 +207,99 @@ p.subtitle, .hero p {
     color: var(--accent-peach);
 }
 
-/* Contact Form */
+/* Experience & Featured Projects */
+.experience-section {
+    margin-top: 3.5rem;
+}
+
+.experience-section h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.experience-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 24px rgba(26, 18, 16, 0.06);
+    transition: border-color 0.2s ease;
+}
+
+.experience-card:hover {
+    border-color: var(--accent-peach);
+}
+
+.exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.exp-header h3 {
+    color: var(--accent-peach);
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.exp-company {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.exp-badge {
+    background: rgba(232, 90, 60, 0.12);
+    color: var(--accent-peach);
+    border: 1px solid rgba(232, 90, 60, 0.3);
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.exp-description {
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+    line-height: 1.65;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tech-tags span {
+    background-color: #fff6f3;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.3rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Contact Page Two-Column Layout */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3rem;
+    align-items: center;
+}
+
 .contact-form {
-    max-width: 600px;
-    margin-top: 2rem;
+    width: 100%;
     background: var(--card-bg);
     padding: 2.5rem;
     border-radius: 12px;
     border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(26, 18, 16, 0.06);
 }
 
 .form-group {
@@ -191,13 +310,14 @@ p.subtitle, .hero p {
     display: block;
     margin-bottom: 0.5rem;
     font-size: 0.9rem;
+    font-weight: 600;
     color: var(--text-secondary);
 }
 
 .form-group input, .form-group textarea {
     width: 100%;
     padding: 0.75rem;
-    background-color: var(--bg-color);
+    background-color: #ffffff;
     border: 1px solid var(--border-color);
     border-radius: 6px;
     color: var(--text-primary);
@@ -212,7 +332,39 @@ p.subtitle, .hero p {
 .feedback-msg {
     margin-top: 1rem;
     font-size: 0.9rem;
+    font-weight: 600;
     color: var(--accent-peach);
+}
+
+/* Contact Right Portrait Card */
+.contact-photo-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.25rem;
+    box-shadow: 0 12px 30px rgba(26, 18, 16, 0.08);
+    text-align: center;
+}
+
+.contact-portrait {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.contact-photo-caption h3 {
+    color: var(--text-primary);
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+}
+
+.contact-photo-caption p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
 }
 
 /* Footer */
@@ -222,6 +374,7 @@ footer {
     text-align: center;
     color: var(--text-secondary);
     font-size: 0.85rem;
+    font-weight: 500;
 }
 
 /* Responsive adjustments */
@@ -231,5 +384,11 @@ footer {
     }
     .hero {
         padding: 2rem 1rem;
+    }
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+    body::before {
+        background-size: 320px auto;
     }
 }
